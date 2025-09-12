@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sessions du jour – Music Vote</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">♫</div>
+      <h1 class="title">Sessions du jour</h1>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <input id="email" type="email" placeholder="email @campus" />
+        <button id="btnLogin" class="btn btn-primary">Se connecter</button>
+        <small id="loginInfo" class="muted"></small>
+      </div>
+    </div>
+
+    <div class="card mt-2">
+      <div class="row">
+        <span class="badge">Filtrer par promotion</span>
+        <select id="promo">
+          <option value="">(toutes)</option>
+          <option>BUT1</option>
+          <option>BUT2</option>
+        </select>
+        <button id="refresh" class="btn">Actualiser</button>
+      </div>
+    </div>
+
+    <div id="sessions" class="grid mt-2"></div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

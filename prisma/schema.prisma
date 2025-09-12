@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          Int      @id @default(autoincrement())
+  email       String   @unique
+  firstname   String
+  lastname    String
+  promotion   String
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  lastLogin   DateTime?
+
+  // Relations
+  votes       Vote[]
+  tracks      Track[]
+  authTokens  AuthToken[]  
+
+  @@map("users")
+}
+
+model Session {
+  id          Int      @id @default(autoincrement())
+  subject     String
+  teacher     String
+  promotion   String
+  classroom   String
+  date        String
+  startTime   String
+  endTime     String
+  createdAt   DateTime @default(now())
+  tracks      Track[]
+  votes       Vote[]
+  @@map("sessions")
+}
+
+model Track {
+  id          Int      @id @default(autoincrement())
+  artist      String
+  title       String
+  submittedAt DateTime @default(now())
+  submittedBy User     @relation(fields: [userId], references: [id])
+  userId      Int
+  session     Session  @relation(fields: [sessionId], references: [id])
+  sessionId   Int
+  votes       Vote[]
+  @@map("tracks")
+}
+
+model Vote {
+  id        Int      @id @default(autoincrement())
+  votedAt   DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    Int
+  track     Track    @relation(fields: [trackId], references: [id])
+  trackId   Int
+  session   Session  @relation(fields: [sessionId], references: [id])
+  sessionId Int
+  @@unique([userId, sessionId])
+  @@map("votes")
+}
+
+model AuthToken {
+  id        Int      @id @default(autoincrement())
+  token     String   @unique
+  expiresAt DateTime
+  isUsed    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    Int
+  @@map("auth_tokens")
+}
+
+model PreRegisteredUser {
+  id        Int    @id @default(autoincrement())
+  email     String @unique
+  firstname String
+  lastname  String
+  promotion String
+  isUsed    Boolean @default(false)
+  @@map("pre_registered_users")
+}

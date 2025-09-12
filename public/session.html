@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Session – Music Vote</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="badge">← Retour</a>
+
+    <div class="header mt-2">
+      <div class="logo">♫</div>
+      <h1 class="title" id="title">Session</h1>
+    </div>
+
+    <div class="card">
+      <p id="meta" class="muted"></p>
+    </div>
+
+    <div class="card mt-2">
+      <h3 style="margin:0 0 10px 0;">Proposer un morceau</h3>
+      <div class="row">
+        <input id="artist" placeholder="Artiste"/>
+        <input id="titleInput" placeholder="Titre"/>
+        <button id="submitTrack" class="btn btn-primary">Envoyer</button>
+        <small id="submitInfo" class="muted"></small>
+      </div>
+    </div>
+
+    <div class="card mt-2">
+      <h3 style="margin:0 0 10px 0;">Liste des morceaux</h3>
+      <div id="tracks"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
